@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure CSS Slider</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .slider {
+            width: 80%;
+            max-width: 800px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        /* Hide radio buttons */
+        input[type="radio"] {
+            display: none;
+        }
+
+        .slides {
+            display: flex;
+            width: 400%;
+            animation: autoSlide 16s infinite;
+        }
+
+        .slide {
+            width: 25%;
+            flex-shrink: 0;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes autoSlide {
+
+            0%,
+            20% {
+                transform: translateX(0%);
+            }
+
+            25%,
+            45% {
+                transform: translateX(-25%);
+            }
+
+            50%,
+            70% {
+                transform: translateX(-50%);
+            }
+
+            75%,
+            95% {
+                transform: translateX(-75%);
+            }
+
+            100% {
+                transform: translateX(0%);
+            }
+        }
+
+
+
+        #slide1:checked~.slides {
+            animation: none;
+            transform: translateX(0%);
+        }
+
+        #slide2:checked~.slides {
+            animation: none;
+            transform: translateX(-25%);
+        }
+
+        #slide3:checked~.slides {
+            animation: none;
+            transform: translateX(-50%);
+        }
+
+        #slide4:checked~.slides {
+            animation: none;
+            transform: translateX(-75%);
+        }
+
+        /* Navigation Dots */
+
+        .navigation {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .navigation label {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .navigation label:hover {
+            transform: scale(1.3);
+            background: #007bff;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px) {
+
+            .slide img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slider">
+
+        <!-- Hidden Radio Buttons -->
+        <input type="radio" name="slider" id="slide1">
+        <input type="radio" name="slider" id="slide2">
+        <input type="radio" name="slider" id="slide3">
+        <input type="radio" name="slider" id="slide4">
+
+        <!-- Slides -->
+        <div class="slides">
+
+            <div class="slide">
+                <img src="https://picsum.photos/id/1015/800/450" alt="Slide 1">
+            </div>
+
+            <div class="slide">
+                <img src="https://picsum.photos/id/1016/800/450" alt="Slide 2">
+            </div>
+
+            <div class="slide">
+                <img src="https://picsum.photos/id/1018/800/450" alt="Slide 3">
+            </div>
+
+            <div class="slide">
+                <img src="https://picsum.photos/id/1025/800/450" alt="Slide 4">
+            </div>
+
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="navigation">
+            <label for="slide1"></label>
+            <label for="slide2"></label>
+            <label for="slide3"></label>
+            <label for="slide4"></label>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
